@@ -42,16 +42,16 @@ namespace GLS_CLI
             //5.
             int napiAtlagCalc(int napiFogyasztas, List<AutoAdat> lista)
             {
-                int atlag = 0;
-
-                foreach (var item in lista)
-                {
-                    atlag += item.fogyasztas;
-                }
-                atlag = atlag / lista.Count;
-                return atlag;
+                if (napiFogyasztas <= 0 || lista.Any(x => x.fogyasztas < 0 || x.napiKm <= 0)) return 0;
+                int totalKm = lista.Sum(x => x.napiKm);
+                if (totalKm == 0) return 0;
+                return (int)((double)napiFogyasztas / (totalKm / 100.0));
             }
-            Console.WriteLine($"5. feladat: A napi átlagos fogyasztás: {napiAtlagCalc(0, adatok)} liter");
+
+            //6.
+            double atlagFogyasztas = (double)adatok.Sum(x => x.fogyasztas) / adatok.Sum(x => x.napiKm) * 100;
+                Console.WriteLine($"Havi átlagos fogyasztás: {atlagFogyasztas:F2} liter/100 km");
+
         }
     }
 }
