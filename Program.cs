@@ -30,6 +30,16 @@ namespace GLS_CLI
             Console.WriteLine($"2. feladat: Az autó használatban töltött napjainak száma: {i}");
 
             //3.
+            List <string> nevek = new List<string>();
+            foreach (var item in adatok)
+            {
+                if (!nevek.Contains(item.nev))
+                {
+                    nevek.Add(item.nev);
+                }
+            }
+            Console.Write("3. feladat: Az autókat használók névsora:");
+            Console.WriteLine(string.Join(", ", nevek));
 
             //4.
             int osszKm = 0;
@@ -49,8 +59,11 @@ namespace GLS_CLI
             }
 
             //6.
-            double atlagFogyasztas = (double)adatok.Sum(x => x.fogyasztas) / adatok.Sum(x => x.napiKm) * 100;
-                Console.WriteLine($"Havi átlagos fogyasztás: {atlagFogyasztas:F2} liter/100 km");
+
+
+
+            //double atlagFogyasztas = (double)adatok.Sum(x => x.fogyasztas) / adatok.Sum(x => x.napiKm) * 100;
+            //Console.WriteLine($"Havi átlagos fogyasztás: {atlagFogyasztas:F2} liter/100 km");
 
         }
     }
